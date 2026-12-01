@@ -6,6 +6,8 @@ import {
 } from "@/lib/dictionaries";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { MobileNav } from "@/components/mobile-nav";
+import { CatalogGrid } from "@/components/catalog-grid";
+import { getCatalog } from "@/lib/catalog";
 
 const mapQuery = "Ыбырая Алтынсарина 18, Кокшетау, Казахстан";
 const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(
@@ -84,6 +86,12 @@ export default async function Page({
               {t.nav.directions}
             </a>
             <a
+              href="#catalog"
+              className="nav-link transition-colors hover:text-paper"
+            >
+              {t.nav.catalog}
+            </a>
+            <a
               href="#contacts"
               className="nav-link transition-colors hover:text-paper"
             >
@@ -104,6 +112,7 @@ export default async function Page({
               items={[
                 { href: "#about", label: t.nav.about },
                 { href: "#directions", label: t.nav.directions },
+                { href: "#catalog", label: t.nav.catalog },
                 { href: "#location", label: t.nav.location },
                 { href: "#contacts", label: t.nav.contacts },
               ]}
@@ -309,6 +318,21 @@ export default async function Page({
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Catalogue */}
+        <section id="catalog" className="scroll-mt-16 border-t border-hairline">
+          <div className="mx-auto max-w-[1400px] px-4 py-28 md:px-8 md:py-40">
+            <h2 className="t-section font-display reveal font-semibold uppercase">
+              {t.catalog.heading}
+            </h2>
+            <div className="hairline-x mt-7 h-px w-16 bg-brass" />
+            <p className="reveal t-body mt-6 text-muted">{t.catalog.sub}</p>
+            <CatalogGrid items={getCatalog(locale)} t={t.catalog} />
+            <p className="mt-10 max-w-3xl text-[13px] leading-relaxed text-muted">
+              {t.catalog.note}
+            </p>
           </div>
         </section>
 
